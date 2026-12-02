@@ -3,12 +3,15 @@
 Study notes (not a proof) that unfold **one** Poincaré series in a toy model —
 main term vs. remaining terms, with explicit numbers — as a readable warm-up
 for the unfolding behind the second moment of *Theorem B* in the Lean
-formalization of Alpöge's GRH argument. Each section pins its Lean claims to
-exact files of `lsernau/grh-lean` (readable edition `grh/`, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`; line numbers are for that commit).
-All numbers below are reproducible from this repository alone: run
-`python3 toy_poincare.py` (needs `mpmath`) and compare with
-`output_poincare.txt`; `python3 test_toy_poincare.py` re-checks five key facts.
+formalization of Alpöge's GRH argument. The outline of that argument presents
+this toy case in Appendix A (outline section 13); these notes imitate that
+style and are themselves numbered §1–§13 so sections can be quoted the same
+way. Each section pins its Lean claims to exact files of `lsernau/grh-lean`
+(readable edition `grh/`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`;
+line numbers are for that commit). All numbers below are reproducible from
+this repository alone: run `python3 toy_poincare.py` (needs `mpmath`) and
+compare with `output_poincare.txt`; `python3 test_toy_poincare.py` re-checks
+five key facts.
 
 ## 1. What the Lean proof does around this point
 
@@ -170,4 +173,7 @@ proof, and these gaps are essential, not cosmetic:
   orientation via `grh/README.md`, `grh/GUIDE.md`, `grh/CONTENTS.md`.
 - Source argument: L. Alpöge, "The Riemann Hypothesis" remark,
   https://alpo.ge/remark.pdf (the formalization is based on it, per
-  `grh/README.md`).
+  `grh/README.md`). The outline's Appendix A / section 13 (toy second-moment
+  case) is the model for these notes; as of 2026-12-02 the outline PDF at
+  alpo.ge could not be fetched, so its numbering is cited as given in the
+  bounty text and this document's own §1–§13 mirror it.

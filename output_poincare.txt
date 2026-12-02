@@ -1,0 +1,52 @@
+=== P_1 at z = i, weight 12, cosets with c^2+d^2 <= 400 ===
+
+MAIN TERM (identity coset, (c,d)=(0,1)): e^(2*pi*i*z) = e^(-2*pi) = (0.001867442732 + 0.0j)
+
+REMAINING TERMS grouped by N = c^2+d^2:
+   N  #cos      Re(sum)      Im(sum)        |sum|
+   1     1 0.00186744273171          0.0 0.00186744273171
+   2     2 0.00135043494574          0.0 0.00135043494574
+   5     4 -1.61179927763e-5          0.0 1.61179927763e-5
+  10     4 1.83334910174e-6          0.0 1.83334910174e-6
+  13     4 -3.7259727012e-8          0.0 3.7259727012e-8
+  17     4 -3.32108975205e-8          0.0 3.32108975205e-8
+  25     4 1.20941945497e-8          0.0 1.20941945497e-8
+  26     4 -9.21977364728e-9          0.0 9.21977364728e-9
+  29     4 -2.08534014817e-9          0.0 2.08534014817e-9
+  34     4 -1.84908456485e-9          0.0 1.84908456485e-9
+  37     4 -1.30248704472e-9          0.0 1.30248704472e-9
+  41     4 6.55320581129e-10          0.0 6.55320581129e-10
+ ... (69 more rows; total sum uses all N <= 400)
+ 397     4 -8.9745068549e-16          0.0 8.9745068549e-16
+
+sum of remaining terms, all N <= 400: (0.003203520715075643560183 - 1.460132460229337809988e-52j)
+P_1(i) = main + remaining =               (0.00507096344678363237461336921 - 1.46013246022933780998805004e-52j)
+
+|main|^2 = 3.4873423562089954918e-6
+sum of |remaining coset terms|^2 (N <= 400) = 4.400507981115434203e-6   (ratio 1.2618514)
+single remaining coset (c,d)=(1,0): value (0.00186744273170798881443 + 0.0j), |value|/|main| = 1.0
+
+--- cross-checks ---
+fit P_1 = alpha*E4^3 + beta*E6^2 : alpha = (0.001643684823592317252483 - 4.732823634995289457958e-53j), beta = (-0.001643684823592931973501 - 2.604599834352580661323e-48j)
+check at z = 3i: unfolded (1.849711911796826535329e-8 - 6.542898794873396010825e-50j) vs predicted (1.849711846621756649493e-8 - 2.604630064909844029091e-48j) (diff 6.517506989e-16)
+a_1(P_1) = 720*alpha - 1008*beta = (2.840287375168143851077 + 2.625402556697229340529e-45j)
+check at z = 10i: coset sum (-1.965753789363397043075e-16 - 1.764952842009701438045e-54j) vs a_1 * Delta(10i) (1.464991843001940902392e-27 + 1.354156401138877217461e-72j) (diff 1.965753789e-16)
+NOTE: the RAW coset sum equals (2.8402873751681 + 2.6254025566972e-45j) * Delta, NOT q + O(q^2): the
+c != 0 cosets also contribute to a_1 (Bessel-type terms), so normalising a
+Poincare series to a_1 = 1 requires the volume/mass factors that the Lean
+setup builds in: Setup.lean def besselDegree (L470), Lib/Adelic/Unitary/
+Defs.lean def mass (L557), and the level volume inside petersson_poincare.
+
+Fourier view at z = 2i: main term e^(-4pi) = (3.4873423562089954918e-6 + 0.0j)
+remaining terms (N <= 400) = (6.4168831251777247131e-6 - 2.5954984795168563037e-48j)   -> |remaining|/|main| = 1.8400497
+
+truncation stability of P_1(i):
+  N <=   100: (0.00507096344528323061703357996 - 1.46166820083166949398310588e-52j)
+  N <=   400: (0.00507096344678363237461336921 - 1.46013246022933780998805004e-52j)  (change 1.500401758e-12)
+  N <=  1600: (0.00507096344678359007422949096 - 1.4601315695602761661121432e-52j)  (change 4.230038388e-17)
+
+NOTE: the c=1 cosets have the SAME size as the main term at z=i; the
+series is NOT pointwise dominated by its main term. Cancellation between
+cosets (phases e^{2 pi i Re(gamma z)}) is what keeps things small - this
+is exactly where the Lean proof replaces absolute values by Kloosterman-
+type sums: grh/src/New/Spanning/MainTerm/KloostermanSum.lean.
